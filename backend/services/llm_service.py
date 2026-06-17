@@ -17,7 +17,9 @@ def answer_question_stream(context, question, sources):
         messages=[
             {
                 "role": "system",
-                "content": "You are a helpful assistant. Answer ONLY from the provided context."
+                "content": """You are a helpful assistant. You must answer only using the provided context.
+                 If the answer is not present,say:"I could not find the answer in the provided documents."
+                  Do not yse outside knowledge. """
             },
             {
                 "role": "user",
